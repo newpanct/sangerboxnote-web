@@ -12,5 +12,11 @@ export const getUserVisit = (params) => request.get("/getUserVisit", params);
 // 全部收藏
 export const getUserAllCollect = (params) => request.get("/getUserAllCollect", params);
 
+// 历史记录
+export const getUserAllHistory = (params) => request.post("/getUserAllHistory", params);
+
 // 版本
 export const getAllVersion = (params) => request.get("/getAllVersion", params);
+
+// 插件反馈
+export const sendFeedbackByEmail = (obj) => request.postForm("/sendFeedbackByEmail", obj);

@@ -1,7 +1,8 @@
 import axios from "axios";
-
+const baseURL = "https://shengxin.ren/note";
+const testUrl =  "http://218.108.182.182:9000/note";
 const instance = axios.create({
-  baseURL: "http://218.108.182.182:9000/note",
+  baseURL:baseURL,
   timeout: 10000,
 });
 
@@ -17,14 +18,12 @@ function getAuthFromHeaders(headers = {}) {
   );
 }
 
-// 请求拦截器：每次请求自动带上本地的 authorization（如果有）
+//TODO 请求拦截器：每次请求自动带上本地的 authorization（如果有）
 instance.interceptors.request.use(
   (config) => {
     try {
       const auth = localStorage.getItem("authorization");
       if (auth) {
-        // 如果后端在返回时包含了 "Bearer ..."，我们直接复用。
-        // 否则如果你希望总是加 Bearer，可以在这里处理（例如：if (!auth.startsWith('Bearer')) config.headers.Authorization = `Bearer ${auth}`)
         config.headers = config.headers || {};
         config.headers.Authorization = auth;
       }

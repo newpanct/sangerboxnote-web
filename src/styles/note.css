@@ -1,0 +1,169 @@
+.all-record{
+  position: relative;
+  overflow: hidden;
+}
+
+.delete-zone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  transform: translateX(100%);
+  background: #ff00004f;
+  transition: transform 0.4s ease;
+}
+
+.all-record:hover .delete-zone {
+  transform: translateX(0);
+}
+
+.delete-icon {
+  color: red;
+  font-size: 18px;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.all-record a{
+  font-size: 1.1em;
+  font-weight: bold;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.all-record .pmid-remarks{
+  color: #999;
+  font-size: 0.8em;
+  margin-top: 4px;
+}
+.abbr-title {
+  display: table;
+  width: fit-content;
+  height: 27px;
+  font-size: 14px;
+  font-weight: 400;
+  color: black;
+  padding-left: 1.5px;
+  line-height: 28px;
+  border-left: 2px solid rgb(0, 142, 255);
+}
+
+.abbr-title > span {
+  background-color: rgb(8, 164, 255);
+  margin-left: 1.5px;
+  color: white;
+  padding: 4.4px 10px;
+  border-radius: 2px;
+}
+
+.journal-font {
+  background-color: rgb(8, 164, 255);
+  margin-left: 1.5px;
+  color: white;
+  padding: 0px 4px 2px 4px;
+  border-radius: 2px;
+}
+
+.articles-journal-font {
+  background-color: rgb(8, 164, 255);
+  margin-left: 1.5px;
+  color: white;
+  padding: 2px 4px 2px 4px;
+  border-radius: 2px;
+}
+
+.ifs-color-0 {
+  background-color: #4bafff !important;
+}
+
+.ifs-color-3 {
+  background-color: #33b679 !important;
+}
+
+.ifs-color-5 {
+  background-color: #f6bf26 !important;
+}
+
+.ifs-color-10 {
+  background-color: #b60000 !important;
+}
+
+.ifs-color-n {
+  background-color: #66c531 !important;
+}
+
+.jcr-q1,
+.zky-q1 {
+  background-color: #ff4800 !important;
+}
+
+.jcr-q2,
+.zky-q2 {
+  background-color: #ff9900 !important;
+}
+
+.jcr-q3,
+.zky-q3 {
+  background-color: #c8df00 !important;
+}
+
+.jcr-q4,
+.zky-q4 {
+  background-color: #03c544 !important;
+}
+
+.zky-warn {
+  background-color: #b30000 !important;
+}
+
+.zky-warn-high {
+  background-color: #a52a2a !important;
+}
+
+.zky-warn-medium {
+  background-color: #cd4444 !important;
+}
+
+.zky-warn-low {
+  background-color: #ce6d6d !important;
+}
+
+.zky-warn-grey {
+  background-color: #838383 !important;
+}
+
+.sift-ifs {
+  display: none !important;
+}
+/* 添加响应式基础样式 */
+@media screen and (max-width: 576px) {
+  .all-record a {
+    font-size: 0.9em;
+  }
+  
+  .abbr-title {
+    font-size: 12px;
+    height: 24px;
+    line-height: 24px;
+  }
+  
+  .journal-font, .articles-journal-font {
+    padding: 0px 3px 1px 3px;
+    font-size: 12px;
+  }
+  
+  .ant-btn {
+    padding: 4px 8px;
+  }
+  
+  .ant-btn-icon-only {
+    width: 28px;
+    height: 28px;
+  }
+}
+

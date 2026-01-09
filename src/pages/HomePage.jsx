@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
-import { Row, Col, Card } from "antd";
+import { Row, Col, Card, Timeline, Tag, Typography, Button, Space } from "antd";
 import {
   MonitorOutlined,
   StarOutlined,
   CompassOutlined,
   StarTwoTone,
   StarFilled,
+  DownloadOutlined,
 } from "@ant-design/icons";
 import { getUserAllCollect, getAllVersion, getUserVisit } from "../server/api";
 import { Line } from "@ant-design/charts";
 
-export default function Home() {
+export default function HomePage() {
   const [addUp, setAddUp] = useState(null);
   const [collect, setCollect] = useState(null);
   const [version, setVersion] = useState(null);
@@ -42,7 +43,7 @@ export default function Home() {
     yField: "value",
     seriesField: "type",
     smooth: true,
-    height: 260,
+    height: window.innerWidth < 768 ? 200 : 260,
     autoFit: true,
     point: {
       size: 4,
@@ -63,8 +64,6 @@ export default function Home() {
       const result = await getUserVisit();
       if (result.code === 200) {
         const list = JSON.parse(result.data);
-        console.log("getUserVisit数据：", list);
-        console.log("getUserVisit数据：", list.add_visit);
         setAddUp(list);
       }
     } catch (error) {
@@ -76,7 +75,6 @@ export default function Home() {
     try {
       const result = await getUserAllCollect();
       if (result.code === 200) {
-        console.log("getUserAllCollect数据：", result.data);
         setCollect(result.data);
       }
     } catch (error) {
@@ -88,7 +86,6 @@ export default function Home() {
     try {
       const result = await getAllVersion();
       if (result.code === 200) {
-        console.log("getAllVersion数据：", result.data);
         setVersion(result.data);
       }
     } catch (error) {
@@ -97,9 +94,9 @@ export default function Home() {
   };
 
   return (
-    <>
+    <div className="h-screen ">
       <Row gutter={16}>
-        <Col span={6}>
+        <Col xs={24} sm={12} md={12} lg={6}>
           <Card
             title="昨日访问"
             variant="borderless"
@@ -115,7 +112,7 @@ export default function Home() {
           </Card>
         </Col>
 
-        <Col span={6}>
+        <Col xs={24} sm={12} md={12} lg={6}>
           <Card
             title="昨日收藏"
             variant="borderless"
@@ -131,7 +128,7 @@ export default function Home() {
           </Card>
         </Col>
 
-        <Col span={6}>
+        <Col xs={24} sm={12} md={12} lg={6}>
           <Card
             title="累计访问"
             variant="borderless"
@@ -147,7 +144,7 @@ export default function Home() {
           </Card>
         </Col>
 
-        <Col span={6}>
+        <Col xs={24} sm={12} md={12} lg={6}>
           <Card
             title="累计收藏"
             variant="borderless"
@@ -165,7 +162,7 @@ export default function Home() {
       </Row>
       <Row gutter={16} className="mt-2">
         {/* 累计 + 版本 + 声明 */}
-        <Col span={16}>
+        <Col  xs={24} lg={16}>
           <Card
             title="累计"
             variant="borderless"
@@ -174,24 +171,69 @@ export default function Home() {
             {addUp && <Line {...config} />}
           </Card>
           <Row gutter={16} className="mt-2">
-            <Col span={12}>
+            <Col xs={24} md={12}>
               <Card
-                title="版本"
+                title="版本更新"
                 variant="borderless"
-                className="shadow-sm rounded-lg"
-              ></Card>
+                className="shadow-sm rounded-lg overflow-hidden"
+              >
+                <div  className="max-h-[400px] overflow-y-auto pr-2">
+                <Timeline
+                  items={(version || []).map((item, index) => ({
+                    color: index === 0 ? "green" : "gray",
+                    children: (
+                      <div>
+                        {/* 版本头部 */}
+                        <Space align="center" size={8}>
+                          <Tag color={index === 0 ? "green" : "blue"}>
+                            v{item.version}
+                          </Tag>
+                          <Typography.Text type="secondary">
+                            {item.createTime}
+                          </Typography.Text>
+                          <Button
+                            type="link"
+                            icon={<DownloadOutlined />}
+                            href={item.download}
+                            target="_blank"
+                          >
+                            查看说明
+                          </Button>
+                        </Space>
+
+                        {/* 更新内容 */}
+                        <div
+                          className="mt-2 text-gray-700"
+                          dangerouslySetInnerHTML={{ __html: item.remarks }}
+                        />
+
+                        {/* 下载 / 查看 */}
+                      </div>
+                    ),
+                  }))}
+                />
+
+                </div>
+              </Card>
             </Col>
-            <Col span={12}>
+            <Col  xs={24} md={12}>
               <Card
                 title="免责声明"
                 variant="borderless"
                 className="shadow-sm rounded-lg"
-              ></Card>
+              >
+                <div className="text-lg">
+                  1、预测影响因子，根据当前引用，发布论文数据环比计算获得，与实际结果可能存在差异。
+                </div>
+                <div className="text-lg">
+                  2、影响因子，分区信息，警告信息等数据由第三方获得，如有误差请及时反馈，我们会尽快核实修正，与本单位无关。
+                </div>
+              </Card>
             </Col>
           </Row>
         </Col>
         {/* 收藏 */}
-        <Col span={8}>
+        <Col  xs={24} lg={8}>
           <Card
             title="收藏"
             variant="borderless"
@@ -199,6 +241,6 @@ export default function Home() {
           ></Card>
         </Col>
       </Row>
-    </>
+    </div>
   );
 }

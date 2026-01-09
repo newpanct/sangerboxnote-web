@@ -1,0 +1,13 @@
+.rich-editor .ql-editor {
+    min-height: 260px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+.ql-toolbar.ql-snow{
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
+}
+.ql-container.ql-snow{
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
