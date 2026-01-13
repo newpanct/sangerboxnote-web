@@ -70,18 +70,18 @@ export default function LoginPage() {
 
         <div
           className="
-    mx-auto w-full max-w-md
-    bg-white/70 dark:bg-zinc-900/70
-    backdrop-blur-xl
-    rounded-3xl
-    shadow-[0_30px_80px_rgba(0,0,0,0.12)]
-    p-8 sm:p-10
-    border border-white/40
-  "
+            mx-auto w-full max-w-md
+            bg-white/70 dark:bg-zinc-900/70
+            backdrop-blur-xl
+            rounded-3xl
+            shadow-[0_30px_80px_rgba(0,0,0,0.12)]
+            p-8 sm:p-10
+            border border-white/40
+          "
         >
           <div className="flex flex-col items-center mb-6">
             <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3">
-              <img src="/note96.png" alt="logo" className="" />
+              <img src="/note.svg" alt="logo" className="" />
             </div>
 
             <h2 className="text-2xl font-semibold tracking-wide">

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button, Card, Collapse, Image, Typography } from "antd";
 import {
   WarningOutlined,
@@ -5,11 +6,7 @@ import {
   ChromeOutlined,
   BaiduOutlined,
 } from "@ant-design/icons";
-/* ====== 版本数据 ====== */
-// 假设 versionLogs.json 结构为 [{ key: string, title: string, list: string[] }]
-import versionLogs from "../data/versionLogs.json";
-// 引入 Typography 相关组件
-const { Text, Paragraph } = Typography;
+const { Text, Paragraph,Title } = Typography;
 const { Panel } = Collapse;
 
 /* ====== 安装步骤数据  ====== */
@@ -23,7 +20,7 @@ const steps = [
         <Button
           type="link"
           icon={<DownloadOutlined />}
-          className="!p-0 !h-auto !text-[#221F68] hover:!text-[#4285F4] font-bold text-base"
+          className="!p-0 !h-auto !text-[#1677ff] hover:!text-[#4285F4] font-bold text-base"
         >
           <a
             href="http://218.108.182.182:9000/pubmed/DownFile/WebCatche?fileName=note/sangerbox-note-1.1.4c.zip"
@@ -44,7 +41,7 @@ const steps = [
           <Button
             type="link"
             icon={<BaiduOutlined />}
-            className="!p-0 !h-auto !text-[#221F68] hover:!text-[#4285F4] font-bold text-base"
+            className="!p-0 !h-auto !text-[#1677ff] hover:!text-[#4285F4] font-bold text-base"
           >
             <a
               href="https://pan.baidu.com/s/1Rso5HNqXjGldzZgrjtw5ew?pwd=fhbh"
@@ -131,7 +128,7 @@ const steps = [
         <Paragraph>
           **固定** SangerboxNote 图标，并点击它，确认弹窗能正常显示。
         </Paragraph>
-        <Paragraph className="font-bold text-lg text-[#221F68] mt-4">
+        <Paragraph className="font-bold text-lg text-[#1677ff] mt-4">
           恭喜！现在您可以开始使用 SangerboxNote 提供的各项功能了。
         </Paragraph>
       </>
@@ -139,39 +136,24 @@ const steps = [
   },
 ];
 
-const collapseItems = versionLogs.map((item) => ({
-  key: item.key,
-  label: (
-    <span className="text-lg font-bold text-[#221F68]">
-      {item.title}
-    </span>
-  ),
-  children: (
-    <ul className="list-disc pl-8 space-y-2 text-gray-700 text-base leading-relaxed">
-      {item.list.map((text, index) => (
-        <li key={index} className="pl-1">
-          {text}
-        </li>
-      ))}
-    </ul>
-  ),
-}));
-
-
 export default function DocPage() {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+
   return (
-    <div className="w-full flex justify-center bg-gray-50 py-6">
+    <div className="w-full flex justify-center">
       <div className="w-[1240px] max-w-[95%] px-2 sm:px-4 md:px-0 space-y-8">
         {/* 标题 */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b pb-4">
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
-            SangerboxNote 插件安装说明
-          </h1>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+
+        <Title level={2} className="flex items-center gap-2">
+        SangerboxNote 插件安装说明
+        </Title>
 
           <Button
             type="primary"
             size="large"
-            className="bg-[#221F68] hover:!bg-[#4285F4] w-full md:w-auto"
+            className="bg-[#1677ff] hover:!bg-[#4285F4] w-full md:w-auto"
           >
             <a
               href="http://218.108.182.182:9000/pubmed/DownFile/WebCatche?fileName=note/sangerbox-note-1.1.4c.zip"
@@ -188,7 +170,7 @@ export default function DocPage() {
         {/* 重要提示 */}
         <Card className="bg-red-50 border border-red-300 shadow-md">
           <div className="flex items-start gap-4">
-            <div className="text-red-600 text-2xl pt-1">
+            <div className="text-red-600 text-2xl ">
               <WarningOutlined />
             </div>
             <div>
@@ -211,77 +193,69 @@ export default function DocPage() {
         </Card>
 
         {/* 安装步骤 */}
-        <h2 className="text-2xl font-bold mt-10 border-l-4 border-[#221F68] pl-3 text-gray-800">
+        <h2 className="text-2xl font-bold border-l-4 border-[#1677ff] pl-3 text-gray-800">
           插件安装步骤详解
         </h2>
-
-        {/* 步骤组件 - 使用索引判断图片位置 */}
-        {steps.map((item, index) => {
-          const isImageLeft = index % 2 === 0;
-          // 渲染图片部分
-          const imageElement = (
-            <div className="w-full md:w-1/2 flex justify-center p-4">
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-xl shadow-xl transition-shadow duration-300 hover:shadow-2xl">
-                <div className="bg-white rounded-lg shadow-md p-3">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    className="rounded-md w-full max-h-[220px] md:max-h-[280px] object-contain"
-                  />
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {/* 步骤组件 - 使用索引判断图片位置 */}
+          {steps.map((item, index) => {
+            const isImageLeft = index % 2 === 0;
+            // 渲染图片部分
+            const imageElement = (
+              <div className="w-full md:w-1/2 flex justify-center p-4">
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-xl shadow-xl transition-shadow duration-300 hover:shadow-2xl">
+                  <div className="bg-white rounded-lg shadow-md p-3">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      className="rounded-md w-full max-h-[220px] md:max-h-[280px] object-contain"
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
-          );
+            );
 
-          // 渲染文本部分
-          const contentElement = (
-            <div className="w-full md:w-1/2 flex flex-col justify-center p-4 text-base space-y-3">
-              <div className="text-gray-800 leading-relaxed">
-                {item.content}
+            // 渲染文本部分
+            const contentElement = (
+              <div className="w-full md:w-1/2 flex flex-col justify-center p-4 text-base space-y-3">
+                <div className="text-gray-800 leading-relaxed">
+                  {item.content}
+                </div>
               </div>
-            </div>
-          );
+            );
 
-          return (
-            <Card
-              key={item.title}
-              className="shadow-lg border-t-4 border-[#221F68] transition-transform duration-300"
-            >
-              <h3 className="text-2xl font-bold mb-4 flex items-center gap-3 text-gray-900">
-                <span className="w-10 h-10 rounded-full bg-[#221F68] text-white flex items-center justify-center text-xl font-extrabold shadow-md">
-                  {index + 1}
-                </span>
-                {item.title}
-              </h3>
+            return (
+              <Card
+                key={item.title}
+                className="shadow-lg border-t-4 border-[#1677ff] transition-transform duration-300 "
+              >
+                {/* 标题 */}
+                <h3 className="text-xl font-bold mb-3 flex items-center gap-3 text-gray-900">
+                  <span className="w-9 h-9 rounded-full bg-[#1677ff] text-white flex items-center justify-center text-lg font-extrabold shadow-md">
+                    {index + 1}
+                  </span>
+                  {item.title}
+                </h3>
 
-              <div className="flex flex-col md:flex-row gap-6">
-                {isImageLeft ? (
-                  <>
-                    {imageElement}
-                    {contentElement}
-                  </>
-                ) : (
-                  <>
-                    {contentElement}
-                    {imageElement}
-                  </>
-                )}
-              </div>
-            </Card>
-          );
-        })}
+                {/* 图片 */}
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-3 rounded-xl shadow-inner mb-4">
+                  <div className="bg-white rounded-lg shadow p-2">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      className="rounded-md w-full h-[180px] object-contain"
+                    />
+                  </div>
+                </div>
 
-        {/* 版本更新 */}
-        <h2 className="text-2xl font-bold mt-10 border-l-4 border-[#221F68] pl-3 text-gray-800">
-          最近的版本改动
-        </h2>
-        <Collapse
-  accordion
-  defaultActiveKey={["0"]}
-  items={collapseItems}
-  className="shadow-lg"
-/>
-
+                {/* 文字 */}
+                <div className="text-gray-800 leading-relaxed text-sm space-y-2">
+                  {item.content}
+                </div>
+              </Card>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

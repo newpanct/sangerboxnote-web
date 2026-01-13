@@ -10,13 +10,19 @@ export const logoutApi = (data) => request.postForm("/logout", data);
 export const getUserVisit = (params) => request.get("/getUserVisit", params);
 
 // 全部收藏
-export const getUserAllCollect = (params) => request.get("/getUserAllCollect", params);
+export const getUserAllCollect = () => request.get("/getUserAllCollect", );
 
 // 历史记录
-export const getUserAllHistory = (params) => request.post("/getUserAllHistory", params);
+export const getUserAllHistory = () => request.post("/getUserAllHistory", );
+
+// 删除收藏
+export const collectJournal = (params) => request.postForm("/collectJournal", params);
+
+// 删除历史记录
+export const delIndividual = (params) => request.post("/delIndividual", params);
 
 // 版本
-export const getAllVersion = (params) => request.get("/getAllVersion", params);
+export const getAllVersion = () => request.get("/getAllVersion", );
 
 // 插件反馈
-export const sendFeedbackByEmail = (obj) => request.postForm("/sendFeedbackByEmail", obj);
+export const sendFeedbackByEmail = (params) => request.postForm("/sendFeedbackByEmail", params);

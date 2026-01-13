@@ -1,4 +1,4 @@
-.all-record{
+.all-record {
   position: relative;
   overflow: hidden;
 }
@@ -28,7 +28,7 @@
   cursor: pointer;
 }
 
-.all-record a{
+.all-record a {
   font-size: 1.1em;
   font-weight: bold;
   display: block;
@@ -36,16 +36,14 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.all-record .pmid-remarks{
+.all-record .pmid-remarks {
   color: #999;
-  font-size: 0.8em;
   margin-top: 4px;
 }
 .abbr-title {
   display: table;
   width: fit-content;
   height: 27px;
-  font-size: 14px;
   font-weight: 400;
   color: black;
   padding-left: 1.5px;
@@ -145,25 +143,25 @@
   .all-record a {
     font-size: 0.9em;
   }
-  
+
   .abbr-title {
     font-size: 12px;
     height: 24px;
     line-height: 24px;
   }
-  
-  .journal-font, .articles-journal-font {
+
+  .journal-font,
+  .articles-journal-font {
     padding: 0px 3px 1px 3px;
     font-size: 12px;
   }
-  
+
   .ant-btn {
     padding: 4px 8px;
   }
-  
+
   .ant-btn-icon-only {
     width: 28px;
     height: 28px;
   }
 }
-

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import "./rich-editor.css";
+import "../styles/rich-editor.css";
 
 const RichTextEditor = ({ value, onChange, placeholder }) => {
   return (
