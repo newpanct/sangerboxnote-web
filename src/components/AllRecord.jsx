@@ -28,7 +28,7 @@ import RecordItem from "./RecordItem";
 
 const { Text, Paragraph, Title } = Typography;
 
-export default function AllRecord({ props }) {
+export default function AllRecord({ props, type = "page" }) {
   const [currentItems, setCurrentItems] = useState([]);
   const [params, setParams] = useState({});
   const [loading, setLoading] = useState(false);
@@ -120,16 +120,18 @@ export default function AllRecord({ props }) {
   return (
     <div className="w-full flex justify-center">
       <div className="w-[1240px] max-w-[100%] px-2 sm:px-4 md:px-0 space-y-4 ">
-        <Title level={2} className="flex items-center gap-2">
-          {props === "collect" ? "文章收藏" : "历史记录"}
-        </Title>
+        {type === "page" && (
+          <Title level={2} className="flex items-center gap-2">
+            {props === "collect" ? "文章收藏" : "历史记录"}
+          </Title>
+        )}
         {/* 顶部搜索栏 */}
         {props === "collect" && (
           <div className="sticky top-0 z-30">
             <Input
               allowClear
               prefix={<SearchOutlined />}
-              placeholder="搜索备注信息"
+              placeholder="搜索标识信息"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               size="large"
@@ -140,8 +142,10 @@ export default function AllRecord({ props }) {
         {/* 记录列表 */}
         <Card
           className="shadow-sm"
-          bodyStyle={{
-            padding: 10,
+          styles={{
+            body: {
+              padding: 12,
+            },
           }}
         >
           {loading ? (

@@ -138,7 +138,7 @@ export default function MainLayout() {
 
         <Content style={{ marginTop: isMobile ? 56 : 64, padding: 8 }}>
           <Outlet />
-      {/* <Footer className="text-center bg-white px-80">
+          {/* <Footer className="text-center bg-white px-80">
         <Space style={{ fontSize: "12px", color: "gray" }}>
           版权所有：Copyright © 2017 - 2021 杭州慕谷科技有限公司
           <a

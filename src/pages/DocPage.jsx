@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Button, Card, Collapse, Image, Typography } from "antd";
+import { Alert, Button, Card, Collapse, Image, Typography } from "antd";
 import {
   WarningOutlined,
   DownloadOutlined,
   ChromeOutlined,
   BaiduOutlined,
 } from "@ant-design/icons";
-const { Text, Paragraph,Title } = Typography;
+const { Text, Paragraph, Title } = Typography;
 const { Panel } = Collapse;
 
 /* ====== 安装步骤数据  ====== */
@@ -145,10 +145,9 @@ export default function DocPage() {
       <div className="w-[1240px] max-w-[95%] px-2 sm:px-4 md:px-0 space-y-8">
         {/* 标题 */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-
-        <Title level={2} className="flex items-center gap-2">
-        SangerboxNote 插件安装说明
-        </Title>
+          <Title level={2} className="flex items-center gap-2">
+            SangerboxNote 插件安装说明
+          </Title>
 
           <Button
             type="primary"
@@ -168,29 +167,37 @@ export default function DocPage() {
         </div>
 
         {/* 重要提示 */}
-        <Card className="bg-red-50 border border-red-300 shadow-md">
-          <div className="flex items-start gap-4">
-            <div className="text-red-600 text-2xl ">
-              <WarningOutlined />
+        <Alert
+          type="warning"
+          showIcon
+          icon={<WarningOutlined className="text-yellow-600" />}
+          className="
+            bg-yellow-50
+            border border-yellow-200
+            rounded-xl
+            shadow-sm
+          "
+          message={
+            <div className="text-xl font-bold text-yellow-700 mb-1">
+              重要提示
             </div>
-            <div>
-              <div className="text-xl font-bold text-red-700 mb-1">
-                重要提示
-              </div>
-              <p className="text-gray-700 text-base">
-                在使用新版本之前，请务必在浏览器的扩展程序管理页面**移除或禁用旧版本**插件，以避免冲突。
-                <a
-                  className="ml-3 text-red-600 underline hover:text-red-800 font-medium"
-                  target="_blank"
-                  href="http://note.sangerbox.com/admin/images/uninstalllod.gif"
-                  rel="noreferrer"
-                >
-                  查看卸载和禁用教程
-                </a>
-              </p>
+          }
+          description={
+            <div className="text-gray-700 text-base leading-relaxed">
+              在使用新版本之前，请务必在浏览器的扩展程序管理页面
+              <strong className="text-yellow-700 mx-1">移除或禁用旧版本</strong>
+              插件，以避免冲突。
+              <a
+                className="ml-3 text-yellow-700 underline hover:text-yellow-800 font-medium"
+                target="_blank"
+                href="http://note.sangerbox.com/admin/images/uninstalllod.gif"
+                rel="noreferrer"
+              >
+                查看卸载和禁用教程
+              </a>
             </div>
-          </div>
-        </Card>
+          }
+        />
 
         {/* 安装步骤 */}
         <h2 className="text-2xl font-bold border-l-4 border-[#1677ff] pl-3 text-gray-800">

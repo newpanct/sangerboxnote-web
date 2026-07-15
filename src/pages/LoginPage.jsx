@@ -1,11 +1,12 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Form, Input, Button, Checkbox, message } from "antd";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,useSearchParams } from "react-router-dom";
 import { loginApi } from "../server/api";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [messageApi, contextHolder] = message.useMessage();
 
@@ -52,19 +53,31 @@ export default function LoginPage() {
     }
   };
 
+  
+  // ⭐ 读取 URL 中的 token
+  const ssoToken = searchParams.get("token");
+
+  useEffect(() => {
+    if (!ssoToken) return;
+
+    // 👉 这里假设这个 token 已经是「可用的登录 token」
+    // 如果是一次性 SSO token，应该调后端接口换正式 token
+    localStorage.setItem("authorization", ssoToken);
+
+    messageApi.success("自动登录成功");
+
+    // 直接进首页
+    navigate("/", { replace: true });
+  }, [ssoToken]);
+
   return (
-    <div
-      className="w-screen h-screen flex items-center justify-center relative overflow-hidden"
-      style={{ backgroundImage: "url('/back.svg')" }}
-    >
-      {/* 背景渐变 */}
-      {/* <div className="absolute inset-0 bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-200" /> */}
-
-      {/* 气氛光斑 */}
-      <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-blue-300/30 rounded-full blur-3xl" />
-      <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-purple-300/30 rounded-full blur-3xl" />
-
-      <div className="relative z-10 w-full px-4">
+    <div className="w-screen h-screen flex items-center justify-center relative overflow-hidden"
+        style={{ backgroundImage: "url('/back.svg')",
+        backgroundSize: "120% auto",
+        backgroundPosition: "center 100%" }}>
+      <div
+        className="relative z-10 w-full px-4"
+      >
         {/* 渲染 contextHolder */}
         {contextHolder}
 
@@ -80,9 +93,10 @@ export default function LoginPage() {
           "
         >
           <div className="flex flex-col items-center mb-6">
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3">
-              <img src="/note.svg" alt="logo" className="" />
-            </div>
+            <div
+              className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3"
+              style={{ backgroundImage: "url('/noteLogo.svg')" }}
+            ></div>
 
             <h2 className="text-2xl font-semibold tracking-wide">
               桑格笔记助手
@@ -131,6 +145,7 @@ export default function LoginPage() {
                 <a
                   href="http://vip.sangerbox.com/forget.html"
                   className="text-blue-500 hover:underline"
+                  target="_blank"
                 >
                   忘记密码
                 </a>
@@ -164,6 +179,7 @@ export default function LoginPage() {
                 <a
                   href="http://vip.sangerbox.com/register.html"
                   className="text-blue-500 hover:underline ml-1"
+                  target="_blank"
                 >
                   立即注册
                 </a>

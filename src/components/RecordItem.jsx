@@ -69,13 +69,15 @@ export default function RecordItem({
         dangerouslySetInnerHTML={{ __html: ifsSpanContent }}
       />
 
+
+      {item.remarks && (
+        <div className="pmid-remarks"><strong className="font-blank !text-gray-950">标识:</strong> {item.remarks}</div>
+      )}
+
+
       <div className="pmid-remarks">
         PMID: {item.pmid || "N/A"} | 时间: {item.time || "N/A"}
       </div>
-
-      {item.remarks && (
-        <div className="pmid-remarks">备注: {item.remarks}</div>
-      )}
 
       <div className="delete-zone">
         {deleting ? (

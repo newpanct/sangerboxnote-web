@@ -11,6 +11,7 @@ import {
   Skeleton,
   Empty,
   message,
+  Alert,
 } from "antd";
 import {
   MonitorOutlined,
@@ -18,6 +19,7 @@ import {
   CompassOutlined,
   StarTwoTone,
   StarFilled,
+  WarningOutlined,
   DownloadOutlined,
 } from "@ant-design/icons";
 import {
@@ -156,7 +158,7 @@ export default function HomePage() {
       setDeletingIds((prev) => [...prev, params.id]);
     }
   };
-  
+
   useEffect(() => {
     fetchAddUp();
     fetchAllVersion();
@@ -164,159 +166,177 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col " style={{ height: "calc(100vh - 80px)" }}>
-      <div>
-        <Row gutter={16}>
-          <Col xs={24} sm={12} md={12} lg={6}>
-            <Card
-              title="昨日访问"
-              variant="borderless"
-              className="shadow-sm rounded-lg"
-            >
+      <Row gutter={[16, 16]}>
+        {[
+          {
+            title: "昨日访问",
+            value: addUp?.today_visit,
+            icon: <MonitorOutlined />,
+          },
+          {
+            title: "昨日收藏",
+            value: addUp?.today_collect,
+            icon: <StarOutlined />,
+          },
+          {
+            title: "累计访问",
+            value: addUp?.add_visit,
+            icon: <CompassOutlined />,
+          },
+          {
+            title: "累计收藏",
+            value: addUp?.add_collect,
+            icon: <StarFilled />,
+          },
+        ].map((item, idx) => (
+          <Col xs={24} sm={12} md={12} lg={6} key={idx}>
+            <Card className="shadow-sm rounded-lg" title={item.title}>
               <div className="flex items-center justify-evenly">
-                <span className="text-3xl font-semibold">
-                  {loadingAddUp ? (
-                    <Skeleton.Input active size="small" />
-                  ) : (
-                    addUp?.today_visit ?? "--"
-                  )}
-                </span>
+                <div>
+                  <div className="text-3xl font-semibold">
+                    {loadingAddUp ? (
+                      <Skeleton.Input active size="small" />
+                    ) : (
+                      item.value ?? "--"
+                    )}
+                  </div>
+                </div>
                 <div className="w-px h-10 bg-gray-200 mx-4" />
-                <MonitorOutlined style={{ fontSize: 36 }} />
+                <div className="text-4xl text-blue-500 opacity-80">
+                  {item.icon}
+                </div>
               </div>
             </Card>
           </Col>
-
-          <Col xs={24} sm={12} md={12} lg={6}>
-            <Card
-              title="昨日收藏"
-              variant="borderless"
-              className="shadow-sm rounded-lg"
-            >
-              <div className="flex items-center justify-evenly">
-                <span className="text-3xl font-semibold">
-                  {loadingAddUp ? (
-                    <Skeleton.Input active size="small" />
-                  ) : (
-                    addUp?.today_collect ?? "--"
-                  )}
-                </span>
-                <div className="w-px h-10 bg-gray-200 mx-4" />
-                <StarOutlined style={{ fontSize: 36 }} />
-              </div>
-            </Card>
-          </Col>
-
-          <Col xs={24} sm={12} md={12} lg={6}>
-            <Card
-              title="累计访问"
-              variant="borderless"
-              className="shadow-sm rounded-lg"
-            >
-              <div className="flex items-center justify-evenly">
-                <span className="text-3xl font-semibold">
-                  {loadingAddUp ? (
-                    <Skeleton.Input active size="small" />
-                  ) : (
-                    addUp?.add_visit ?? "--"
-                  )}
-                </span>
-                <div className="w-px h-10 bg-gray-200 mx-4" />
-                <CompassOutlined style={{ fontSize: 36 }} />
-              </div>
-            </Card>
-          </Col>
-
-          <Col xs={24} sm={12} md={12} lg={6}>
-            <Card
-              title="累计收藏"
-              variant="borderless"
-              className="shadow-sm rounded-lg"
-            >
-              <div className="flex items-center justify-evenly">
-                <span className="text-3xl font-semibold">
-                  {loadingAddUp ? (
-                    <Skeleton.Input active size="small" />
-                  ) : (
-                    addUp?.add_collect ?? "--"
-                  )}
-                </span>
-                <div className="w-px h-10 bg-gray-200 mx-4" />
-                <StarFilled style={{ fontSize: 36 }} />
-              </div>
-            </Card>
-          </Col>
-        </Row>
-      </div>
-      <Row gutter={16} className="mt-2 flex-1">
+        ))}
+      </Row>
+      <Row gutter={[16, 16]} className="mt-2 flex-1">
         {/* 累计 + 版本 + 声明 */}
-        <Col xs={24} lg={16}>
-          <Card
+        <Col xs={24} lg={8}>
+          {/* <Card
             title="最近累计"
             loading={loadingAddUp}
             variant="borderless"
             className="shadow-sm rounded-lg"
-            bodyStyle={{
-              padding:12
+            styles={{
+              body: {
+                padding: 12,
+              },
             }}
           >
             {!loadingAddUp && <Line {...config} />}
+          </Card> */}
+          <Card
+            title="版本更新"
+            variant="borderless"
+            className="shadow-sm rounded-lg"
+            styles={{
+              body: {
+                padding: 12,
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                overflow: "hidden",
+              },
+            }}
+            loading={loadingVersion}
+          >
+            <div
+              className="overflow-y-auto pt-2 pl-2"
+              style={{
+                height: "calc(100vh - 656px)",
+              }}
+            >
+              <Timeline
+                items={(version || []).map((item, index) => ({
+                  color: index === 0 ? "green" : "gray",
+                  children: (
+                    <div>
+                      {/* 版本头部 */}
+                      <Space align="center" size={8}>
+                        <Tag color={index === 0 ? "green" : "blue"}>
+                          v{item.version}
+                        </Tag>
+                        <Typography.Text type="secondary">
+                          {item.createTime}
+                        </Typography.Text>
+                      </Space>
+
+                      {/* 更新内容 */}
+                      <div
+                        className="mt-2 text-gray-700"
+                        dangerouslySetInnerHTML={{ __html: item.remarks }}
+                      />
+                    </div>
+                  ),
+                }))}
+              />
+            </div>
           </Card>
-          <Row gutter={16} className="mt-2">
+          <Row gutter={[16, 16]} className="mt-2 flex-1">
             <Col xs={24} md={12}>
               <Card
-                title="版本更新"
-                variant="borderless"
-                className="shadow-sm rounded-lg"
-                bodyStyle={{
-                  padding: 12,
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  overflow: "hidden",
+                title="下载链接"
+                styles={{
+                  body: {
+                    padding: 12,
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    overflow: "hidden",
+                    height: "282px",
+                  alignItems: "center",
+                  },
                 }}
-                loading={loadingVersion}
               >
-                <div
-                  className="overflow-y-auto pt-2 pl-2"
-                  style={{
-                    height: "calc(100vh - 656px)",
-                  }}
+                <Alert
+                  type="warning"
+                  showIcon
+                  icon={<WarningOutlined className="text-yellow-600" />}
+                  className="
+            bg-yellow-50
+            border border-yellow-200
+            rounded-xl
+            shadow-sm
+          "
+                  message={
+                    <div className="font-bold text-yellow-700 mb-1">
+                      重要提示
+                    </div>
+                  }
+                  description={
+                    <div className="text-gray-700 leading-relaxed">
+                      在使用新版本之前，请务必在浏览器的扩展程序管理页面
+                      <strong className="text-yellow-700 mx-1">
+                        移除或禁用旧版本
+                      </strong>
+                      插件，以避免冲突。
+                      <a
+                        className="ml-3 text-yellow-700 underline hover:text-yellow-800 font-medium"
+                        target="_blank"
+                        href="http://note.sangerbox.com/admin/images/uninstalllod.gif"
+                        rel="noreferrer"
+                      >
+                        查看卸载和禁用教程
+                      </a>
+                    </div>
+                  }
+                />
+                <a
+                  href="http://218.108.182.182:9000/pubmed/DownFile/WebCatche?fileName=note/sangerbox-note-1.1.4c.zip"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-white flex items-center mt-2"
                 >
-                  <Timeline
-                    items={(version || []).map((item, index) => ({
-                      color: index === 0 ? "green" : "gray",
-                      children: (
-                        <div>
-                          {/* 版本头部 */}
-                          <Space align="center" size={8}>
-                            <Tag color={index === 0 ? "green" : "blue"}>
-                              v{item.version}
-                            </Tag>
-                            <Typography.Text type="secondary">
-                              {item.createTime}
-                            </Typography.Text>
-                            <Button
-                              type="link"
-                              icon={<DownloadOutlined />}
-                              href={item.download}
-                              target="_blank"
-                            >
-                              查看说明
-                            </Button>
-                          </Space>
-
-                          {/* 更新内容 */}
-                          <div
-                            className="mt-2 text-gray-700"
-                            dangerouslySetInnerHTML={{ __html: item.remarks }}
-                          />
-
-                          {/* 下载 / 查看 */}
-                        </div>
-                      ),
-                    }))}
-                  />
-                </div>
+                  <Button
+                    type="primary"
+                    size="large"
+                    className="bg-[#1677ff] hover:!bg-[#4285F4] w-full md:w-auto"
+                  >
+                    <DownloadOutlined className="mr-1" />
+                    下载安装包
+                  </Button>
+                </a>
               </Card>
             </Col>
             <Col xs={24} md={12}>
@@ -324,24 +344,22 @@ export default function HomePage() {
                 title="免责声明"
                 variant="borderless"
                 className="shadow-sm rounded-lg"
-                bodyStyle={{
-                  padding: 12,
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  overflow: "hidden",
+                styles={{
+                  body: {
+                    padding: 12,
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    overflow: "hidden",
+                    height: "282px",
+                  },
                 }}
               >
-                <div
-                  className="overflow-y-auto pt-2 pl-2"
-                  style={{
-                    height: "calc(100vh - 656px)",
-                  }}
-                >
-                  <div className="text-lg">
+                <div className="overflow-y-auto pt-2 pl-2">
+                  <div>
                     1、预测影响因子，根据当前引用，发布论文数据环比计算获得，与实际结果可能存在差异。
                   </div>
-                  <div className="text-lg">
+                  <div>
                     2、影响因子，分区信息，警告信息等数据由第三方获得，如有误差请及时反馈，我们会尽快核实修正，与本单位无关。
                   </div>
                 </div>
@@ -354,11 +372,13 @@ export default function HomePage() {
           <Card
             title="文章收藏"
             variant="borderless"
-            bodyStyle={{
-              padding: 12,
-              flex: 1,
-              display: "flex",
-              overflow: "hidden",
+            styles={{
+              body: {
+                padding: 12,
+                flex: 1,
+                display: "flex",
+                overflow: "hidden",
+              },
             }}
           >
             <div
@@ -368,7 +388,31 @@ export default function HomePage() {
                 minHeight: "calc(100vh - 310px)",
               }}
             >
-                <AllRecord props={"collect"}/>
+              <AllRecord props={"collect"} type="panel" />
+            </div>
+          </Card>
+        </Col>
+        <Col xs={24} lg={8} className="h-full  flex flex-col">
+          <Card
+            title="历史记录"
+            variant="borderless"
+            styles={{
+              body: {
+                padding: 12,
+                flex: 1,
+                display: "flex",
+                overflow: "hidden",
+              },
+            }}
+          >
+            <div
+              className="overflow-y-auto"
+              style={{
+                maxHeight: "calc(100vh - 310px)",
+                minHeight: "calc(100vh - 310px)",
+              }}
+            >
+              <AllRecord props={"history"} type="panel" />
             </div>
           </Card>
         </Col>
